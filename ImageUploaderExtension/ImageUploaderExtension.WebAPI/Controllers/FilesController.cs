@@ -4,6 +4,7 @@ using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using FluentValidation;
 
 namespace ImageUploaderExtension.WebAPI.Controllers
 {
@@ -22,23 +23,30 @@ namespace ImageUploaderExtension.WebAPI.Controllers
         [HttpPost]
         public async Task<IActionResult> UploadFile([FromForm] UploadFileRequest request)
         {
-            var command = new UploadFileCommand
+            try
             {
-                ExpirationDays = request.ExpirationDays,
-                FileName = request.File.FileName,
-                MimeType = request.File.ContentType,
-                FileStream = request.File.OpenReadStream()
-            };
+                var command = new UploadFileCommand
+                {
+                    ExpirationDays = request.ExpirationDays,
+                    FileName = request.File.FileName,
+                    MimeType = request.File.ContentType,
+                    FileStream = request.File.OpenReadStream()
+                };
 
-            var filePath = await _mediator.Send(command);
+                var filePath = await _mediator.Send(command);
 
-            if (string.IsNullOrEmpty(filePath))
-            {
-                return StatusCode(500, "Dosya yüklenirken bir sunucu hatası oluştu.");
+                if (string.IsNullOrEmpty(filePath))
+                {
+                    return StatusCode(500, "Dosya yüklenirken bir sunucu hatası oluştu.");
+                }
+
+                var fileUrl = $"{Request.Scheme}://{Request.Host}{filePath}";
+                return Ok(new { FileUrl = fileUrl });
             }
-
-            var fileUrl = $"{Request.Scheme}://{Request.Host}{filePath}";
-            return Ok(new { FileUrl = fileUrl });
+            catch (ValidationException ex)
+            {
+                return BadRequest(ex.Errors.Select(e => new { e.PropertyName, e.ErrorMessage }));
+            }
         }
     }
 }
