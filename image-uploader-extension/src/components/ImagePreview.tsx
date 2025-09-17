@@ -11,16 +11,15 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({ previewUrl, fileName
     const [storageDays, setStorageDays] = useState<number>(7);
 
     const handleUploadClick = () => {
-        // "Yükle" butonuna basıldığında, seçili gün sayısını dışarıya gönderir.
+
         onUpload(storageDays);
     };
 
     return (
-        <div className="flex flex-col items-center justify-center w-full min-w-[400px] min-h-[300px] p-4 bg-white rounded-lg shadow-md">
-            {/* Resim Önizleme */}
+        <div className="flex flex-col items-center justify-center w-full min-w-[400px] min-h-[300px] p-4 bg-gray-500 shadow-md">
+            
             <img src={previewUrl} alt={fileName} className="max-h-[150px] w-auto object-contain rounded-md mb-4" />
 
-            {/* Dosya Bilgisi ve Ayarlar */}
             <div className="w-full text-center">
                 <p className="text-sm font-medium text-gray-700 truncate mb-4">{fileName}</p>
 
@@ -39,7 +38,6 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({ previewUrl, fileName
                 </div>
             </div>
 
-            {/* Butonlar */}
             <div className="flex items-center justify-center gap-4 w-full mt-auto">
                 <button
                     onClick={onCancel}
