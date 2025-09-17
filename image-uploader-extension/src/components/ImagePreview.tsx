@@ -16,12 +16,12 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({ previewUrl, fileName
     };
 
     return (
-        <div className="flex flex-col items-center justify-center w-full min-w-[400px] min-h-[300px] p-4 bg-gray-500 shadow-md">
+        <div className="flex flex-col items-center justify-center w-full min-w-[400px] min-h-[300px] p-4 bg-gray-800 shadow-md">
             
-            <img src={previewUrl} alt={fileName} className="max-h-[150px] w-auto object-contain rounded-md mb-4" />
+            <img src={previewUrl} alt={fileName} className="max-h-[150px] w-auto object-contain rounded-md mb-2" />
 
             <div className="w-full text-center">
-                <p className="text-sm font-medium text-gray-700 truncate mb-4">{fileName}</p>
+                <p className="text-sm font-medium text-gray-400 truncate mb-2">{fileName}</p>
 
                 <div className="flex items-center justify-between w-full bg-gray-50 p-2 rounded-lg mb-4">
                     <label htmlFor="storage-days" className="text-sm text-gray-600">Depolama süresi:</label>
