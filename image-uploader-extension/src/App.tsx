@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { validateFile } from './utils/fileValidation';
 import { ImagePreviewPopup } from './components/ImagePreviewPopup';
+import { uploadImageToApi } from './services/backendService';
 
 function App() {
 
@@ -66,9 +67,17 @@ function App() {
     setDroppedFile(null);
   };
 
-  const handleUpload = (fileToUpload: File, storageDays: number) => {
+  const handleUpload = async(fileToUpload: File, storageDays: number) => {
     console.log(`'${fileToUpload.name}' dosyası, ${storageDays} gün seçeneği ile ana popup'tan yüklenecek.`);
-    // .NET SUNUCUYA YÜKLEME KODU BURAYA GELECEK
+    
+    const uploadedLink = await uploadImageToApi(fileToUpload, storageDays);
+
+    if (uploadedLink) {
+      // Yükleme başarılı olursa linki panoya kopyala ve kullanıcıyı bilgilendir
+      navigator.clipboard.writeText(uploadedLink);
+      alert(`Yükleme başarılı! Resim linki panonuza kopyalandı.`);
+    } 
+
     handleClosePreview();
   };
 
