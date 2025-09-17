@@ -1,7 +1,10 @@
+import Uploader from "./components/Uploader"
+
 function App() {
 
   return (
     <>
+      <Uploader />
     </>
   )
 }
