@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { ImagePreviewPopup } from './components/ImagePreviewPopup';
-import { validateFile } from './utils/fileValitation';
+import { validateFile } from './utils/fileValidation';
 
 console.log("Chat Resim Yükleyici Eklentisi Aktif! (React Version)");
 

@@ -2,7 +2,7 @@ import { FiAlertCircle, FiUploadCloud } from 'react-icons/fi'
 import './App.css'
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
-import { validateFile } from './utils/fileValitation';
+import { validateFile } from './utils/fileValidation';
 import { ImagePreviewPopup } from './components/ImagePreviewPopup';
 
 function App() {
