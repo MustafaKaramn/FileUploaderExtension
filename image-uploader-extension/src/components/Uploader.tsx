@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { ImagePreview } from "./ImagePreview";
 import { validateFile } from "../utils/fileValidation";
+import { uploadImageToApi } from "../services/backendService";
 
-const Uploader = () => {
+const Uploader: React.FC = () => {
 
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [isDragging, setIsDragging] = useState<boolean>(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
+
+    const [uploadStatus, setUploadStatus] = useState<'idle' | 'uploading' | 'success' | 'error'>('idle');
+    const [uploadedLink, setUploadedLink] = useState<string | null>(null);
 
     useEffect(() => {
         if (!selectedFile) {
@@ -32,6 +36,12 @@ const Uploader = () => {
 
             setTimeout(() => setError(null), 5000);
         }
+    };
+
+    const resetState = () => {
+        setSelectedFile(null);
+        setUploadStatus('idle');
+        setUploadedLink(null);
     };
 
     const handleDragOver = (e: React.DragEvent<HTMLElement>) => {
@@ -60,12 +70,19 @@ const Uploader = () => {
         setSelectedFile(null);
     };
 
-    const handleUpload = (storageDays: number) => {
+    const handleUpload = async (storageDays: number) => {
         if (!selectedFile) return;
-        console.log(`'${selectedFile.name}' dosyası ${storageDays} gün depolama seçeneği ile yüklenecek.`);
-        // uploadImageToApi(selectedFile, storageDays);
 
-        setSelectedFile(null);
+        setUploadStatus('uploading');
+        const result = await uploadImageToApi(selectedFile, storageDays);
+
+        if (result.success && result.fileUrl) {
+            setUploadedLink(result.fileUrl);
+            setUploadStatus('success');
+        }
+        else {
+            setUploadStatus('error');
+        }
     };
 
     if (selectedFile && previewUrl) {
@@ -74,6 +91,27 @@ const Uploader = () => {
                 previewUrl={previewUrl}
                 fileName={selectedFile.name}
                 onCancel={handleCancel}
+                onUpload={handleUpload}
+            />
+        );
+    }
+
+    if (uploadStatus !== 'idle') {
+        return (
+            <UploadStatus
+                status={uploadStatus}
+                uploadedUrl={uploadedLink}
+                onDone={resetState}
+            />
+        );
+    }
+
+    if (selectedFile && previewUrl) {
+        return (
+            <ImagePreview
+                previewUrl={previewUrl}
+                fileName={selectedFile.name}
+                onCancel={resetState}
                 onUpload={handleUpload}
             />
         );
