@@ -29,7 +29,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({ previewUrl, fileName
                         id="storage-days"
                         value={storageDays}
                         onChange={(e) => setStorageDays(Number(e.target.value))}
-                        className="text-sm border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                        className="text-sm border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 cursor-pointer"
                     >
                         <option value={1}>1 Gün</option>
                         <option value={7}>7 Gün</option>
@@ -41,13 +41,13 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({ previewUrl, fileName
             <div className="flex items-center justify-center gap-4 w-full mt-auto">
                 <button
                     onClick={onCancel}
-                    className="w-full px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors"
+                    className="w-full px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors cursor-pointer"
                 >
                     İptal
                 </button>
                 <button
                     onClick={handleUploadClick}
-                    className="w-full px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
+                    className="w-full px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors cursor-pointer"
                 >
                     Yükle
                 </button>
