@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ImagePreview } from "./ImagePreview";
 import { validateFile } from "../utils/fileValidation";
 import { uploadImageToApi } from "../services/backendService";
+import { UploadStatus } from "./UploadStatus";
 
 const Uploader: React.FC = () => {
 
@@ -74,16 +75,33 @@ const Uploader: React.FC = () => {
         if (!selectedFile) return;
 
         setUploadStatus('uploading');
-        const result = await uploadImageToApi(selectedFile, storageDays);
 
-        if (result.success && result.fileUrl) {
-            setUploadedLink(result.fileUrl);
-            setUploadStatus('success');
+        try {
+            const result = await uploadImageToApi(selectedFile, storageDays);
+
+            if (result.success && result.fileUrl) {
+                setUploadedLink(result.fileUrl);
+                setUploadStatus('success');
+            }
+            else {
+                setUploadStatus('error');
+            }
         }
-        else {
+        catch (error) {
+            console.error("handleUpload içinde hata yakalandı:", error);
             setUploadStatus('error');
         }
     };
+
+    if (uploadStatus !== 'idle') {
+        return (
+            <UploadStatus
+                status={uploadStatus}
+                uploadedUrl={uploadedLink}
+                onDone={resetState}
+            />
+        );
+    }
 
     if (selectedFile && previewUrl) {
         return (
@@ -92,16 +110,6 @@ const Uploader: React.FC = () => {
                 fileName={selectedFile.name}
                 onCancel={handleCancel}
                 onUpload={handleUpload}
-            />
-        );
-    }
-
-    if (uploadStatus !== 'idle') {
-        return (
-            <UploadStatus
-                status={uploadStatus}
-                uploadedUrl={uploadedLink}
-                onDone={resetState}
             />
         );
     }
