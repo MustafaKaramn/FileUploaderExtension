@@ -15,6 +15,32 @@ const Uploader: React.FC = () => {
     const [uploadStatus, setUploadStatus] = useState<'idle' | 'uploading' | 'success' | 'error'>('idle');
     const [uploadedLink, setUploadedLink] = useState<string | null>(null);
 
+    //Panodan yapıştırma mantığı
+    useEffect(() => {
+
+        const handlePaste = (event: ClipboardEvent) => {
+            const items = event.clipboardData?.items;
+            if (!items) return;
+
+            for (let i = 0; i < items.length; i++) {
+                const item = items[i];
+
+                if (item.type.indexOf('image') !== -1) {
+                    const file = item.getAsFile();
+
+                    if (file) {
+                        handleFile(file);
+                        break;
+                    }
+                }
+            }
+        };
+
+        window.addEventListener('paste', handlePaste);
+
+        return () => { window.removeEventListener('paste', handlePaste); };
+    }, []);
+
     useEffect(() => {
         if (!selectedFile) {
             setPreviewUrl(null);
